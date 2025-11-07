@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Socket.io Auto Reconnect Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h1>Socket.io Connection Test</h1>
+    <p>Status: <span id="status">connecting...</span></p>
+    <script>
+      const status = document.getElementById('status');
+      const socket = io();
+
+      socket.on('connect', () => {
+        status.textContent = '✅ connected (' + socket.id + ')';
+      });
+
+      socket.on('disconnect', (reason) => {
+        status.textContent = '❌ disconnected (' + reason + ')';
+      });
+
+      socket.io.on('reconnect', (attempt) => {
+        status.textContent = '🔁 reconnected (attempt ' + attempt + ')';
+      });
+    </script>
+  </body>
+</html>
